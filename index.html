@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homelands Week 5 — Diaspora & Migration</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FDFAF6;
+  --text: #1A1A1A;
+  --accent-orange: #E8451C;
+  --accent-pink: #E91E90;
+  --accent-yellow: #F5C518;
+  --accent-terra: #C4572A;
+  --accent-olive: #6B7D3A;
+  --surface: #FFFFFF;
+  --border: #E8E0D8;
+  --muted: #8C7E72;
+  --light-sage: #E8EDDE;
+  --light-gold: #FDF3E0;
+  --light-coral: #FDECE4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Source Sans 3', 'Calibri', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.top-bar {
+  height: 5px;
+  background: linear-gradient(90deg, var(--accent-pink), var(--accent-orange), #D4841C);
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ---------- HEADER ---------- */
+.page-header { margin-bottom: 2rem; }
+.page-header .eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--accent-olive);
+  letter-spacing: 3px;
+  margin-bottom: 0.3rem;
+}
+.page-header h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  color: var(--text);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.page-header .subtitle {
+  font-size: 1.1rem;
+  color: var(--accent-orange);
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+.page-header .intro {
+  margin-top: 1.2rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 740px;
+}
+.page-header .intro strong { color: var(--text); }
+
+.key-question {
+  background: linear-gradient(135deg, var(--accent-yellow) 0%, #F5D04A 100%);
+  padding: 1.2rem 1.4rem;
+  border-radius: 10px;
+  margin-top: 1.4rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--text);
+  text-transform: none;
+  line-height: 1.3;
+}
+.key-question::before {
+  content: "KEY QUESTION";
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--accent-terra);
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- SESSION MARKERS ---------- */
+.session-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2.5rem 0 1rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--text);
+  border-radius: 8px;
+  color: white;
+  flex-wrap: wrap;
+}
+.session-marker .day {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.session-marker .goal { font-size: 0.92rem; opacity: 0.85; }
+.session-marker .badge {
+  margin-left: auto;
+  background: var(--accent-yellow);
+  color: var(--text);
+  padding: 0.2rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.card h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+}
+.card h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--accent-terra);
+  margin: 1rem 0 0.5rem;
+}
+.card p { margin-bottom: 0.75rem; }
+.card strong { color: var(--text); }
+
+/* ---------- FORM ELEMENTS ---------- */
+textarea, input[type="text"] {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  background: #FEFCFA;
+  color: var(--text);
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+textarea:focus, input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+  background: white;
+}
+textarea { min-height: 80px; }
+
+label.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-terra);
+  margin-bottom: 0.4rem;
+  margin-top: 0.9rem;
+}
+label.field-label .hint {
+  display: block;
+  font-weight: 400;
+  font-size: 0.82rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+/* ---------- BUTTONS ---------- */
+button, .btn {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  background: var(--accent-orange);
+  color: white;
+}
+button:hover, .btn:hover { background: var(--accent-pink); }
+button:active { transform: translateY(1px); }
+button.secondary { background: var(--accent-olive); }
+button.secondary:hover { background: #5A6B2F; }
+button.ghost {
+  background: transparent;
+  color: var(--accent-terra);
+  border: 1.5px solid var(--accent-terra);
+}
+button.ghost:hover { background: var(--light-coral); color: var(--accent-orange); border-color: var(--accent-orange); }
+
+/* ---------- ARTICLE BLOCK ---------- */
+.article-box {
+  background: var(--light-gold);
+  border-left: 4px solid var(--accent-terra);
+  padding: 1.2rem 1.4rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1rem 0;
+}
+.article-box .source-note {
+  font-size: 0.82rem;
+  color: var(--accent-terra);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.article-box h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.article-box p { margin-bottom: 0.7rem; line-height: 1.65; }
+
+/* ---------- PATHWAY TABS ---------- */
+.pathway-intro {
+  background: var(--light-coral);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+.pathway-intro strong { color: var(--accent-orange); }
+
+.pathway-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.pathway-tab {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.pathway-tab:hover {
+  border-color: var(--accent-orange);
+  background: #FFF9F5;
+}
+.pathway-tab.active {
+  border-color: var(--accent-orange);
+  background: var(--light-coral);
+  box-shadow: 0 2px 10px rgba(232, 69, 28, 0.15);
+}
+.pathway-tab .pathway-label {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-orange);
+  margin-bottom: 0.2rem;
+}
+.pathway-tab .pathway-label .level-chip {
+  display: inline-block;
+  background: var(--accent-orange);
+  color: white;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  margin-right: 0.4rem;
+  letter-spacing: 1px;
+}
+.pathway-tab.pathway-c .pathway-label { color: var(--accent-olive); }
+.pathway-tab.pathway-c .pathway-label .level-chip { background: var(--accent-olive); }
+.pathway-tab.pathway-c.active {
+  border-color: var(--accent-olive);
+  background: var(--light-sage);
+  box-shadow: 0 2px 10px rgba(107, 125, 58, 0.15);
+}
+.pathway-tab .pathway-desc {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.pathway-panel { display: none; }
+.pathway-panel.active { display: block; }
+
+/* Close-reading tips box */
+.reading-tips {
+  background: var(--light-sage);
+  border-left: 4px solid var(--accent-olive);
+  border-radius: 0 8px 8px 0;
+  padding: 1.1rem 1.3rem;
+  margin: 1rem 0;
+}
+.reading-tips .tips-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-olive);
+  margin-bottom: 0.5rem;
+}
+.reading-tips .tip {
+  margin-bottom: 0.7rem;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.reading-tips .tip:last-child { margin-bottom: 0; }
+.reading-tips .tip strong { color: var(--text); display: block; margin-bottom: 0.15rem; }
+.reading-tips .tip em {
+  background: rgba(255,255,255,0.6);
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  font-style: normal;
+  font-size: 0.88rem;
+}
+
+.external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--accent-olive);
+  color: white;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.93rem;
+  transition: background 0.15s;
+  margin: 0.5rem 0;
+}
+.external-link:hover { background: #5A6B2F; }
+.external-link::after { content: "↗"; font-size: 1.05rem; }
+
+/* ---------- DIASPORA CHOICE CARDS ---------- */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.choice-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.choice-card:hover {
+  border-color: var(--accent-orange);
+  transform: translateY(-2px);
+}
+.choice-card.selected {
+  border-color: var(--accent-orange);
+  background: var(--light-coral);
+  box-shadow: 0 2px 10px rgba(232, 69, 28, 0.15);
+}
+.choice-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.5px;
+}
+.choice-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.choice-card .era-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-olive);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- EXPANDABLE EXAMPLE ---------- */
+.example-toggle {
+  background: var(--light-sage);
+  border: 1.5px dashed var(--accent-olive);
+  border-radius: 8px;
+  margin-top: 0.8rem;
+  overflow: hidden;
+}
+.example-toggle summary {
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent-olive);
+  font-size: 0.92rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.example-toggle summary::-webkit-details-marker { display: none; }
+.example-toggle summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.15s;
+  color: var(--accent-olive);
+}
+.example-toggle[open] summary::before { transform: rotate(90deg); }
+.example-toggle summary:hover { background: #DCE4CC; }
+.example-toggle .example-body {
+  padding: 0 1rem 1rem;
+  font-size: 0.95rem;
+}
+.example-toggle .example-body p { margin-bottom: 0.6rem; }
+.example-toggle .example-evidence {
+  background: white;
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  margin: 0.5rem 0;
+  border-left: 3px solid var(--accent-olive);
+  font-size: 0.92rem;
+}
+.example-toggle .example-analysis {
+  background: var(--light-gold);
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  margin: 0.5rem 0;
+  border-left: 3px solid var(--accent-terra);
+  font-size: 0.92rem;
+}
+.example-toggle .label-mini {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+.example-toggle .example-evidence .label-mini { color: var(--accent-olive); }
+.example-toggle .example-analysis .label-mini { color: var(--accent-terra); }
+
+/* ---------- BUCKET CARDS (Wed/Fri workspace) ---------- */
+.bucket {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border-top: 5px solid var(--accent-orange);
+}
+.bucket.bucket-context { border-top-color: var(--accent-terra); }
+.bucket.bucket-community { border-top-color: var(--accent-orange); }
+.bucket.bucket-host { border-top-color: var(--accent-olive); }
+.bucket.bucket-conclusion { border-top-color: var(--accent-pink); }
+
+.bucket h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.5px;
+}
+.bucket .bucket-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+.bucket .bucket-number {
+  display: inline-block;
+  background: var(--accent-orange);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 32px;
+  font-weight: 700;
+  margin-right: 0.6rem;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+.bucket.bucket-context .bucket-number { background: var(--accent-terra); }
+.bucket.bucket-host .bucket-number { background: var(--accent-olive); }
+.bucket.bucket-conclusion .bucket-number { background: var(--accent-pink); }
+
+.guiding-qs {
+  background: var(--light-coral);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.95rem;
+}
+.guiding-qs strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-terra);
+  margin-bottom: 0.4rem;
+}
+.guiding-qs ul { margin-left: 1.2rem; }
+.guiding-qs li { margin-bottom: 0.3rem; }
+
+/* Evidence + Analysis pairs within a bucket */
+.evidence-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.8rem;
+}
+@media (max-width: 720px) {
+  .evidence-pair { grid-template-columns: 1fr; }
+}
+.evidence-pair .field-block label.field-label { margin-top: 0; }
+.pair-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+}
+.pair-number:first-child { margin-top: 0.5rem; }
+
+/* ---------- AI STOPLIGHT ---------- */
+.ai-stoplight {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+.ai-stoplight .stoplight-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+.light-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.4rem 0;
+}
+.light-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+}
+.light-green { background: #4CAF50; }
+.light-yellow { background: var(--accent-yellow); }
+.light-red { background: #D32F2F; }
+
+/* ---------- EXPORT SECTION ---------- */
+.export-section {
+  background: linear-gradient(135deg, var(--light-gold) 0%, var(--light-coral) 100%);
+  border: 2px solid var(--accent-orange);
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin: 2rem 0 1rem;
+}
+.export-section h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  color: var(--accent-orange);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+.export-instructions {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+.export-instructions ol { margin-left: 1.3rem; margin-top: 0.5rem; }
+.export-instructions li { margin-bottom: 0.4rem; }
+.export-instructions strong { color: var(--accent-orange); }
+
+#exportOutput {
+  width: 100%;
+  min-height: 200px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+  background: #FAFAF7;
+  white-space: pre-wrap;
+  margin-top: 0.8rem;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+
+/* ---------- FOOTER ---------- */
+.page-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+.page-footer .next-up {
+  background: var(--light-sage);
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem auto;
+  max-width: 500px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.page-footer .next-up strong { color: var(--accent-olive); }
+
+/* ---------- SAVE INDICATOR ---------- */
+.save-indicator {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--accent-olive);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.save-indicator.show { opacity: 1; }
+
+/* ---------- HELPER ---------- */
+.small-muted { font-size: 0.85rem; color: var(--muted); }
+.divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+.warmup-box {
+  background: var(--light-sage);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.warmup-box .warmup-label {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent-olive);
+  margin-bottom: 0.3rem;
+}
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="container">
+
+  <!-- ========== HEADER ========== -->
+  <div class="page-header">
+    <div class="eyebrow">Homelands · Week 5</div>
+    <h1>Diaspora &amp; Migration</h1>
+    <div class="subtitle">Lessons 1–4 · Your workspace for the week</div>
+    <p class="intro">
+      This week you'll practise the thinking move you'll need for your summative: take a piece of evidence, figure out what it <em>tells you</em>, and use that to build a stand on a question. This page is your workspace for all four lessons — <strong>work in it as you go</strong>, then export at the end and paste into a Word doc to clean up before submitting to ManageBac.
+    </p>
+    <div class="key-question">
+      How do diasporas create unity — and/or exclusion?
+    </div>
+  </div>
+
+  <!-- ========== TUESDAY ========== -->
+  <div class="session-marker">
+    <div class="day">Lesson 1</div>
+    <div class="goal">What is a diaspora, and what does it have to do with identity?</div>
+    <div class="badge">On-ramp</div>
+  </div>
+
+  <div class="card">
+    <h2>Warm-Up</h2>
+    <div class="warmup-box">
+      <div class="warmup-label">Before we start</div>
+      <p>Think back to what you know about <strong>migration</strong> — push factors, pull factors, who moves and why. Jot a few quick notes.</p>
+    </div>
+    <label class="field-label" for="warmup">Your warm-up notes
+      <span class="hint">Rough and quick — this is just for activating your thinking.</span>
+    </label>
+    <textarea id="warmup" data-save="warmup" placeholder="Push factors I can think of... pull factors... what forces people to leave a place..."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Reading: What is a Diaspora?</h2>
+
+    <div class="pathway-intro">
+      <strong>Two pathways — pick one:</strong> Pathway A is an adapted version of a migration-policy article, rewritten to be clearer. Pathway C is the <strong>original article</strong> — the language is harder, and it's a genuine piece of academic writing. <em>Both lead to the same task.</em> If you want to push yourself, go for C.
+    </div>
+
+    <div class="pathway-tabs" role="tablist">
+      <button class="pathway-tab active" role="tab" aria-selected="true" data-pathway="a">
+        <span class="pathway-label"><span class="level-chip">A</span>Adapted version</span>
+        <span class="pathway-desc">Rewritten for easier access. Same ideas, clearer sentences.</span>
+      </button>
+      <button class="pathway-tab pathway-c" role="tab" aria-selected="false" data-pathway="c">
+        <span class="pathway-label"><span class="level-chip">C</span>Original article + close-reading tips</span>
+        <span class="pathway-desc">The real thing, with scaffolding to help you crack the academic language.</span>
+      </button>
+    </div>
+
+    <!-- ========== PATHWAY A: Adapted article ========== -->
+    <div class="pathway-panel active" id="pathway-a" role="tabpanel">
+      <p>Read the article below carefully. Some of the language is academic — that's on purpose. You'll be reading sources like this for your summative, so this is good practice.</p>
+
+      <div class="article-box">
+        <div class="source-note">Article · Adapted for MYP4 Homelands</div>
+        <h4>Diasporas in the Modern World</h4>
+        <p>The word <em>diaspora</em> originally referred to a very specific historical experience: the scattering of the Jewish people from their homeland. For centuries, it described the condition of living away from a place one considered home while maintaining a strong attachment to it. In recent decades, however, the term has broadened considerably. Scholars now apply it to any significant population that shares a common origin but lives dispersed across multiple host countries, whether the dispersal was forced, voluntary, or something in between.</p>
+        <p>Diasporas have become increasingly important in international politics. Migrants who retain ties to their country of origin often send money home — what economists call <em>remittances</em> — and in some countries these transfers exceed the value of foreign aid. Diaspora communities also lobby governments in their host countries to influence foreign policy toward their homeland. They organise protests, fund political campaigns, and shape media narratives. In this sense, diasporas are not simply populations; they are political actors.</p>
+        <p>The internet and cheap telecommunications have transformed what it means to belong to a diaspora. Members can now participate in the cultural, political, and economic life of their country of origin in real time. A worker in Dubai can watch the same news broadcast as her mother in Kerala; a student in London can vote in a Turkish election; a grandmother in Toronto can video-call her grandchildren in Manila every morning. These technologies strengthen the bonds that older generations maintained only through letters and expensive phone calls.</p>
+        <p>But diasporas are not unified communities with a single voice. A diaspora contains the same political, religious, and class divisions as the homeland it comes from — sometimes amplified. A newly arrived refugee and a third-generation descendant may share a nominal identity but have very different relationships to the homeland, to the host country, and to each other. The question of who gets to speak <em>for</em> a diaspora is often contested, and the answer shapes which issues get attention and which get forgotten.</p>
+      </div>
+    </div>
+
+    <!-- ========== PATHWAY C: Original article + scaffolding ========== -->
+    <div class="pathway-panel" id="pathway-c" role="tabpanel">
+      <p>This is the original article you'd run into if you were researching diasporas at university. The author is <strong>Steven Vertovec</strong>, a professor who studies migration, and the piece was published by the Migration Policy Institute — the same place your summative sources might come from. The language is dense on purpose: academics pack a lot of ideas into few words.</p>
+
+      <a class="external-link" href="https://www.migrationpolicy.org/article/political-importance-diasporas" target="_blank" rel="noopener">Open the article: "The Political Importance of Diasporas" (migrationpolicy.org)</a>
+
+      <div class="reading-tips">
+        <div class="tips-title">🔍 Close-reading tips for this article</div>
+
+        <div class="tip">
+          <strong>1. Watch out for long list-sentences.</strong>
+          Vertovec often writes sentences that stack 4–5 things with semicolons or "or": diaspora groups <em>"lobby host countries… influence homelands… give financial and other support… or sponsor terrorism…"</em> When you hit one of these, slow down and read each item separately. The author is showing range, not making a single point — you don't need to understand every example to get the idea.
+        </div>
+
+        <div class="tip">
+          <strong>2. Academic nouns doing heavy lifting.</strong>
+          Words like <em>"consciousness-raising"</em>, <em>"nation-wrecking"</em>, and <em>"dimensions of diasporic political impact"</em> look intimidating. They're usually made of simpler ideas squashed together. "Consciousness-raising" = making people more aware. "Nation-wrecking" = damaging the homeland from abroad. Try to <em>unpack</em> the noun into a verb: what is the diaspora actually <em>doing</em>?
+        </div>
+
+        <div class="tip">
+          <strong>3. Named examples you haven't heard of.</strong>
+          The article mentions Abdullah Ocalan, the LTTE, Gujarat, Bosnia, Kosovo. You don't need to know all of them. Read the sentence around the example — the point is usually <em>what it illustrates</em>, not the example itself. Example: <em>"Following the 1999 capture of Kurdish leader Abdullah Ocalan, organized mass demonstrations among Kurds took place in dozens of localities around the world…"</em> → the point is that a diaspora can mobilise globally in response to a single event. You don't need to know who Ocalan was to get that.
+        </div>
+
+        <div class="tip">
+          <strong>4. Hedging language: "rarely", "may", "often".</strong>
+          Academics don't say <em>"diasporas are divided"</em> — they say <em>"'the diaspora' rarely acts as one"</em>. This hedging is deliberate: the author is being careful, not uncertain. Don't let the softness fool you — these are still the author's actual claims.
+        </div>
+
+        <div class="tip">
+          <strong>5. If a sentence defeats you, go to the next one.</strong>
+          Academic writing is usually additive: the next sentence often clarifies the one before. Read forward through the paragraph, then loop back. Don't get stuck on sentence 1.
+        </div>
+      </div>
+
+      <p class="small-muted" style="margin-top:0.6rem;">If you start in Pathway C and it's too much, you can switch to Pathway A — no shame. Better to understand the ideas than to struggle through the words.</p>
+    </div>
+
+    <h3>Your job while reading (both pathways)</h3>
+    <p>Rather than answering comprehension questions, you have <strong>one analytical task</strong>: find the <strong>two sentences</strong> in the article you chose that best explain <em>why diasporas matter politically</em>. Write them below, then explain in your own words why those two sentences — not others — are the strongest.</p>
+
+    <label class="field-label" for="article-sentences">The two sentences I chose</label>
+    <textarea id="article-sentences" data-save="article-sentences" placeholder="Sentence 1: ...&#10;Sentence 2: ..."></textarea>
+
+    <label class="field-label" for="article-why">Why these two — and not others</label>
+    <textarea id="article-why" data-save="article-why" placeholder="I chose these because..."></textarea>
+
+    <div class="ai-stoplight">
+      <div class="stoplight-title">🚦 AI Stoplight for this task</div>
+      <div class="light-row">
+        <div class="light-dot light-green"></div>
+        <div><strong>Green:</strong> Use AI to define a word you don't know (e.g. "remittances", "dispersal", "consciousness-raising") or to check what a named example refers to.</div>
+      </div>
+      <div class="light-row">
+        <div class="light-dot light-yellow"></div>
+        <div><strong>Yellow:</strong> If a sentence is hard, ask AI to paraphrase it — but then you must explain back in your own words <em>why the author wrote it that way</em>. If you can't do that, you don't understand it yet.</div>
+      </div>
+      <div class="light-row">
+        <div class="light-dot light-red"></div>
+        <div><strong>Red:</strong> Asking AI which two sentences to pick. The choice is the whole point.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Lesson 1 Task: First Pass at a Diaspora</h2>
+    <p>Pick <strong>one</strong> of the four historical diasporas below and make notes on the 5 questions. This is a <em>first pass</em> — rough notes are fine. You'll do this again more carefully in Lessons 2 &amp; 3, either with the same group or a different one.</p>
+
+    <label class="field-label">Which diaspora did you pick?</label>
+    <div class="choice-grid" id="tuesday-choices">
+      <div class="choice-card" data-tuesday-choice="Jewish">
+        <div class="era-tag">6th century BCE onwards</div>
+        <h4>Jewish Diaspora</h4>
+        <p>The Babylonian Exile and later Roman destruction of Jerusalem (70 CE) scattered Jewish communities across the Middle East, Europe, and beyond — maintaining religious and cultural ties to their homeland.</p>
+      </div>
+      <div class="choice-card" data-tuesday-choice="African">
+        <div class="era-tag">16th–19th century</div>
+        <h4>African Diaspora</h4>
+        <p>The transatlantic slave trade forcibly removed millions of Africans to the Americas, creating a diaspora whose cultural, religious, and social influences persist globally today.</p>
+      </div>
+      <div class="choice-card" data-tuesday-choice="Rohingya">
+        <div class="era-tag">Recent decades</div>
+        <h4>Rohingya People</h4>
+        <p>A Muslim minority from Myanmar facing decades of persecution. Hundreds of thousands have fled to Bangladesh and other countries across Southeast Asia and the Middle East.</p>
+      </div>
+      <div class="choice-card" data-tuesday-choice="Irish">
+        <div class="era-tag">1845 onwards</div>
+        <h4>Irish Migration</h4>
+        <p>The Great Famine (1845–1852) forced many Irish to leave for North America, Australia, and the UK. This wave of migration profoundly shaped the cultures and economies of their new homes.</p>
+      </div>
+    </div>
+
+    <div id="tuesday-questions" style="display:none;">
+      <div class="divider"></div>
+
+      <label class="field-label" for="t-q1">1. Where is the original community?</label>
+      <textarea id="t-q1" data-save="t-q1" placeholder="Country/region, historical context..."></textarea>
+
+      <label class="field-label" for="t-q2">2. Why did people move away from that original community?</label>
+      <textarea id="t-q2" data-save="t-q2" placeholder="Push factors, triggering events..."></textarea>
+
+      <label class="field-label" for="t-q3">3. What about their spread-out community is cohesive or similar, and what is different?</label>
+      <textarea id="t-q3" data-save="t-q3" placeholder="Language, religion, food, politics — what holds them together, what separates them..."></textarea>
+
+      <label class="field-label" for="t-q4">4. How does the community interact with their "host countries"?</label>
+      <textarea id="t-q4" data-save="t-q4" placeholder="Integration, isolation, political activity, economic contribution..."></textarea>
+
+      <label class="field-label" for="t-q5">5. What, if any, is the global opinion of this diaspora? (Are people positive or negative about it?)</label>
+      <textarea id="t-q5" data-save="t-q5" placeholder="Public perception, media coverage, political framing..."></textarea>
+
+      <p class="small-muted" style="margin-top:0.8rem;">💡 Upload these notes to ManageBac at the end of Lesson 1. You'll come back to them (or start fresh with a different group) in Lesson 2.</p>
+    </div>
+  </div>
+
+  <!-- ========== WEDNESDAY + FRIDAY WORKSPACE ========== -->
+  <div class="session-marker">
+    <div class="day">Lessons 2 &amp; 3</div>
+    <div class="goal">Build the outline. Evidence → Analysis → Stand.</div>
+    <div class="badge">Main Task</div>
+  </div>
+
+  <div class="card">
+    <h2>The Task</h2>
+    <p>Instead of writing an essay, you're <strong>outlining</strong> one. The essay question is: <em>"How do diasporas create unity (and/or exclusion)?"</em></p>
+    <p><strong>What you're practising:</strong></p>
+    <ul style="margin-left:1.3rem; margin-bottom:0.8rem;">
+      <li><strong>Evidence</strong> — gathering information that gives you insight into your diaspora.</li>
+      <li><strong>Analysis</strong> — working out what that evidence <em>tells you</em> about unity and exclusion.</li>
+      <li><strong>A stand</strong> — pulling it all together into a position in your conclusion.</li>
+    </ul>
+    <p>These are the same moves you'll need for your summative. The research is just the raw material — the real thinking is the analysis.</p>
+  </div>
+
+  <div class="card">
+    <h2>Pick Your Group</h2>
+    <p>You can either <strong>continue with the group you researched in Lesson 1</strong>, or <strong>pick a modern diaspora</strong> from the list below. Modern groups are interesting because the story is still unfolding — but pick whichever one you're most curious about.</p>
+
+    <label class="field-label">Group for Lessons 2 &amp; 3:</label>
+    <div class="choice-grid" id="main-choices">
+      <div class="choice-card" data-main-choice="Continue Lesson 1">
+        <div class="era-tag">From Lesson 1</div>
+        <h4>Continue with my Lesson 1 group</h4>
+        <p>Take your first-pass notes and build them out properly using the four-bucket structure below.</p>
+      </div>
+      <div class="choice-card" data-main-choice="Syrian Refugees">
+        <div class="era-tag">2011–present</div>
+        <h4>Syrian Refugees</h4>
+        <p>The Syrian civil war has displaced millions due to violence, persecution, and instability. Syrians have sought refuge across Europe, North America, and neighbouring Middle Eastern countries.</p>
+      </div>
+      <div class="choice-card" data-main-choice="Economic Migrants (India)">
+        <div class="era-tag">Late 20th century onwards</div>
+        <h4>Economic Migrants (India)</h4>
+        <p>Indian professionals have migrated to the Gulf region, the US, and the UK for work. They send remittances home and maintain strong cultural ties to their families back in India.</p>
+      </div>
+      <div class="choice-card" data-main-choice="Venezuelan Refugees">
+        <div class="era-tag">2015–present</div>
+        <h4>Venezuelan Refugees</h4>
+        <p>Political turmoil, hyperinflation, and food shortages have driven millions of Venezuelans to leave, mostly to other South American nations — creating a regional diaspora.</p>
+      </div>
+      <div class="choice-card" data-main-choice="Pacific Islanders">
+        <div class="era-tag">Recent decades</div>
+        <h4>Pacific Islanders</h4>
+        <p>Rising sea levels and extreme weather have driven people from low-lying islands like Kiribati and Tuvalu to New Zealand and Australia — an emerging diaspora driven by climate.</p>
+      </div>
+      <div class="choice-card" data-main-choice="Uyghur Muslims">
+        <div class="era-tag">Recent decades</div>
+        <h4>Uyghur Muslims</h4>
+        <p>A Muslim ethnic minority in China facing government repression. Many have fled to Turkey and elsewhere, creating a modern diaspora that raises awareness of cultural and religious identity.</p>
+      </div>
+    </div>
+
+    <div id="main-group-confirmed" style="display:none;">
+      <div class="divider"></div>
+      <label class="field-label" for="main-group-name">My group for Lessons 2 &amp; 3:</label>
+      <input type="text" id="main-group-name" data-save="main-group-name" placeholder="(Auto-fills from selection — or type your own if you're pitching one)">
+    </div>
+  </div>
+
+  <!-- ========== BACKGROUND RESEARCH ========== -->
+  <div class="card">
+    <h2>Step 1: Background Research</h2>
+    <p>Before you jump into the four buckets, do some quick background research to orient yourself. Try <strong>Britannica</strong>, <strong>World History Encyclopedia</strong>, or similar. Useful search terms: <em>"migration from [place]"</em>, <em>"integration of [group]"</em>, <em>"[group] community in [country]"</em>.</p>
+    <label class="field-label" for="bg-questions">What do I want to find out?
+      <span class="hint">Rough plan — biggest population of diaspora, how dispersed they are, what they have in common or don't.</span>
+    </label>
+    <textarea id="bg-questions" data-save="bg-questions" placeholder="I want to find out...&#10;- Where are most of them now?&#10;- Why did they leave?&#10;- What do they share with each other?"></textarea>
+
+    <label class="field-label" for="bg-notes">Background notes
+      <span class="hint">Just dot-point facts you pick up as you skim sources. You'll use these in the buckets below.</span>
+    </label>
+    <textarea id="bg-notes" data-save="bg-notes" placeholder="Background facts I've gathered..."></textarea>
+  </div>
+
+  <!-- ========== BUCKET 1: CONTEXT ========== -->
+  <div class="bucket bucket-context">
+    <h2><span class="bucket-number">1</span>Context</h2>
+    <p class="bucket-sub">What's the background? Why did this diaspora form, and what pushed people out?</p>
+
+    <div class="guiding-qs">
+      <strong>Think about:</strong>
+      <ul>
+        <li>What was happening in the homeland that made people leave?</li>
+        <li>When did the main waves of migration happen?</li>
+        <li>Who left — everyone, or particular groups?</li>
+      </ul>
+    </div>
+
+    <details class="example-toggle">
+      <summary>Show me the Armenian example at this stage</summary>
+      <div class="example-body">
+        <div class="example-evidence">
+          <span class="label-mini">Evidence</span>
+          The Ottomans targeted Armenians with mass killings in 1915; the Armenians were Christian while the Ottomans were Muslim. Of the 1.5 million Armenians in the Ottoman Empire, approximately 1.2 million were killed. <em>(US Holocaust Memorial Museum, n.d.)</em>
+        </div>
+        <div class="example-analysis">
+          <span class="label-mini">Analysis</span>
+          Shared history and trauma — specifically religious persecution by a common enemy — became foundational to Armenian identity. Survivors who fled carried this shared experience with them, which later became a unifying force for the diaspora.
+        </div>
+      </div>
+    </details>
+
+    <div class="pair-number">Evidence + Analysis pair 1</div>
+    <div class="evidence-pair">
+      <div class="field-block">
+        <label class="field-label">Evidence
+          <span class="hint">What you found. Include a source.</span>
+        </label>
+        <textarea data-save="c-ev-1" placeholder="Fact / data / quote, and where it's from..."></textarea>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Analysis
+          <span class="hint">What does this tell you?</span>
+        </label>
+        <textarea data-save="c-an-1" placeholder="This shows that... This matters because..."></textarea>
+      </div>
+    </div>
+
+    <div class="pair-number">Evidence + Analysis pair 2</div>
+    <div class="evidence-pair">
+      <div class="field-block">
+        <label class="field-label">Evidence</label>
+        <textarea data-save="c-ev-2" placeholder="Another piece of evidence..."></textarea>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Analysis</label>
+        <textarea data-save="c-an-2" placeholder="What this one tells you..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BUCKET 2: DIASPORA COMMUNITY ========== -->
+  <div class="bucket bucket-community">
+    <h2><span class="bucket-number">2</span>The Diaspora Community</h2>
+    <p class="bucket-sub">What holds them together? What keeps them a <em>community</em> even when spread across countries?</p>
+
+    <div class="guiding-qs">
+      <strong>Think about:</strong>
+      <ul>
+        <li>Religion, language, food, music — what cultural threads survive migration?</li>
+        <li>Political causes or shared grievances that unite them.</li>
+        <li>Are there also <strong>divisions</strong> within the diaspora? (Class, generation, politics?)</li>
+      </ul>
+    </div>
+
+    <details class="example-toggle">
+      <summary>Show me the Armenian example at this stage</summary>
+      <div class="example-body">
+        <div class="example-evidence">
+          <span class="label-mini">Evidence</span>
+          Armenian Christianity is closely related to Eastern Orthodox traditions <em>(Vrame, 2024)</em>. Armenian communities maintain language, food culture, and religious practice in host cities like Glendale, LA. <em>(Avakian, 2024; Pisowicz, n.d.)</em>
+        </div>
+        <div class="example-analysis">
+          <span class="label-mini">Analysis</span>
+          The similarities between life in LA and life in Armenia — climate, foodways, religious community — helped migrants feel at home. Shared religion and language acted as unifying bonds across generations.
+        </div>
+        <div class="example-evidence">
+          <span class="label-mini">Evidence</span>
+          Armenian diaspora groups have campaigned for decades to get the Turkish government to recognise the events of 1915 as a genocide <em>(Zurcher, 2016)</em>.
+        </div>
+        <div class="example-analysis">
+          <span class="label-mini">Analysis</span>
+          Struggle for rights and recognition against a common outside enemy (the Turkish government) pulled the community together. Here, <strong>exclusion of Turks</strong> from the group became a way of signalling belonging <em>to</em> it — unity and exclusion working as two sides of the same coin.
+        </div>
+      </div>
+    </details>
+
+    <div class="pair-number">Evidence + Analysis pair 1</div>
+    <div class="evidence-pair">
+      <div class="field-block">
+        <label class="field-label">Evidence</label>
+        <textarea data-save="d-ev-1" placeholder="What holds them together? (religion, language, politics, food...)"></textarea>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Analysis</label>
+        <textarea data-save="d-an-1" placeholder="Why does this create unity (or exclusion)?"></textarea>
+      </div>
+    </div>
+
+    <div class="pair-number">Evidence + Analysis pair 2</div>
+    <div class="evidence-pair">
+      <div class="field-block">
+        <label class="field-label">Evidence</label>
+        <textarea data-save="d-ev-2" placeholder="Another unifying or dividing factor..."></textarea>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Analysis</label>
+        <textarea data-save="d-an-2" placeholder="What this tells you..."></textarea>
+      </div>
+    </div>
+
+    <div class="pair-number">Evidence + Analysis pair 3 (optional)</div>
+    <div class="evidence-pair">
+      <div class="field-block">
+        <label class="field-label">Evidence</label>
+        <textarea data-save="d-ev-3" placeholder="(Add another if you need more to make your case)"></textarea>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Analysis</label>
+        <textarea data-save="d-an-3" placeholder="..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BUCKET 3: HOST COMMUNITY ========== -->
+  <div class="bucket bucket-host">
+    <h2><span class="bucket-number">3</span>The Host Community</h2>
+    <p class="bucket-sub">How does the host country (or countries) shape the diaspora's experience? Welcoming, hostile, indifferent?</p>
+
+    <div class="guiding-qs">
+      <strong>Think about:</strong>
+      <ul>
+        <li>Government policy — laws, citizenship, refugee status.</li>
+        <li>Public attitudes — media, politics, day-to-day treatment.</li>
+        <li>Statistics comparing your group to other immigrants or to the majority population.</li>
+        <li>Do the hosts help the diaspora thrive, or do they push them into isolation?</li>
+      </ul>
+    </div>
+
+    <details class="example-toggle">
+      <summary>Show me the Armenian example at this stage</summary>
+      <div class="example-body">
+        <div class="example-evidence">
+          <span class="label-mini">Evidence</span>
+          LA is home to around 3.6 million immigrants <em>(USC Equity Research Institute, n.d.)</em>. The top immigrant groups are Mexicans (1.6 million), plus large Filipino, Salvadoran, Vietnamese, Chinese, and South Korean populations. Armenians number 64,752 <em>(Stacker.com, 2022)</em>. LA leans democratic and has academic and NGO groups working on racial justice and immigrant rights <em>(USC Dornsife, 2022)</em>.
+        </div>
+        <div class="example-analysis">
+          <span class="label-mini">Analysis</span>
+          The host city's size, political orientation, and existing immigrant-support infrastructure made space for Armenians to settle, integrate, and keep their culture. An openness to foreign ideas — combined with an influx of like-minded Christian immigrants — meant Armenians found somewhere they could be accepted and live as they wished.
+        </div>
+      </div>
+    </details>
+
+    <div class="pair-number">Evidence + Analysis pair 1</div>
+    <div class="evidence-pair">
+      <div class="field-block">
+        <label class="field-label">Evidence</label>
+        <textarea data-save="h-ev-1" placeholder="Statistics, policies, attitudes in the host country..."></textarea>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Analysis</label>
+        <textarea data-save="h-an-1" placeholder="How does this shape the diaspora's experience?"></textarea>
+      </div>
+    </div>
+
+    <div class="pair-number">Evidence + Analysis pair 2</div>
+    <div class="evidence-pair">
+      <div class="field-block">
+        <label class="field-label">Evidence</label>
+        <textarea data-save="h-ev-2" placeholder="Another piece about the host country..."></textarea>
+      </div>
+      <div class="field-block">
+        <label class="field-label">Analysis</label>
+        <textarea data-save="h-an-2" placeholder="What this tells you..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== AI STOPLIGHT FOR RESEARCH ========== -->
+  <div class="card">
+    <div class="ai-stoplight">
+      <div class="stoplight-title">🚦 AI Stoplight for the Research Step</div>
+      <div class="light-row">
+        <div class="light-dot light-green"></div>
+        <div><strong>Green:</strong> Define a term you don't know. Check where a place is. Ask what a word means in a source.</div>
+      </div>
+      <div class="light-row">
+        <div class="light-dot light-yellow"></div>
+        <div><strong>Yellow:</strong> Ask AI to help you understand a hard source — but <em>after</em> you've tried on your own. You must be able to explain the source back in your own words. AI to check if your analysis sentence actually follows from your evidence is also yellow — you must interrogate what it says back.</div>
+      </div>
+      <div class="light-row">
+        <div class="light-dot light-red"></div>
+        <div><strong>Red:</strong> "Write my analysis." "Give me three facts about the Rohingya." "What should I put in the host community box?" The thinking is what's being assessed — don't outsource it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BUCKET 4: CONCLUSION ========== -->
+  <div class="bucket bucket-conclusion">
+    <h2><span class="bucket-number">4</span>Conclusion: Your Stand</h2>
+    <p class="bucket-sub">This is where you <strong>take a position</strong> on the question: <em>How does this diaspora create unity and/or exclusion?</em></p>
+
+    <div class="guiding-qs">
+      <strong>Your conclusion should:</strong>
+      <ul>
+        <li>Make a <strong>claim</strong> — what <em>is</em> the answer for your group?</li>
+        <li>Pull threads from all three earlier buckets.</li>
+        <li>Handle the "and/or" — is it mostly unity? mostly exclusion? Both, in different directions?</li>
+      </ul>
+    </div>
+
+    <details class="example-toggle">
+      <summary>Show me the Armenian example at this stage</summary>
+      <div class="example-body">
+        <p><strong>Armenian conclusion (summarised):</strong></p>
+        <p>The unity of the Armenian diaspora in LA came from <em>shared history and trauma</em>, plus <em>shared culture and religion</em> (food, language, Armenian Christianity). It also helped that LA accepts and works with immigrants, and that Armenian Christianity blends with the broader US Christian culture. As a result, Armenians have managed to be a unified subculture <em>and</em> integrated into their host country.</p>
+        <p>The only exclusion they practise is toward a "foreign" entity (the Turkish government) whose behaviour they want to change. This doesn't impact their day-to-day internal community life or their relationship with the host community.</p>
+        <p><em>Notice: this conclusion isn't just "here's what I found." It's a position — unity is dominant, exclusion is narrowly aimed and functional. That's a stand.</em></p>
+      </div>
+    </details>
+
+    <label class="field-label" for="conclusion">Your conclusion
+      <span class="hint">A few sentences to a short paragraph. Make a claim, back it up with what you found, and handle the tension between unity and exclusion.</span>
+    </label>
+    <textarea id="conclusion" data-save="conclusion" style="min-height:160px;" placeholder="For the [group I chose], unity comes from... At the same time, exclusion shows up when... Overall, I'd argue that..."></textarea>
+  </div>
+
+  <!-- ========== LESSON 4 ========== -->
+  <div class="session-marker">
+    <div class="day">Lesson 4</div>
+    <div class="goal">Clean up, tighten, submit.</div>
+    <div class="badge">Submission</div>
+  </div>
+
+  <!-- ========== EXPORT ========== -->
+  <div class="export-section">
+    <h2>Export &amp; Clean Up</h2>
+    <p>When you've filled in everything above, click <strong>Generate Export</strong>. This creates a plain-text version of your outline that you can copy into Word.</p>
+
+    <div class="export-instructions">
+      <strong>Important — this is not your final submission.</strong>
+      <ol>
+        <li>Click <strong>Generate Export</strong> and copy the text below.</li>
+        <li>Paste it into a Word document.</li>
+        <li><strong>Clean it up:</strong> read each analysis sentence and check it actually follows from the evidence. Tighten sentences. Cut anything that doesn't help your stand.</li>
+        <li>Add a title, your name, and a one-sentence introduction stating your position.</li>
+        <li>Upload the cleaned-up Word doc to ManageBac.</li>
+      </ol>
+      <p style="margin-top:0.6rem;"><em>Why the clean-up step? The thinking doesn't finish when you stop researching. Reading your own notes back and tightening them <strong>is</strong> the analysis. That's what separates a pile of facts from an argument.</em></p>
+    </div>
+
+    <div class="button-row">
+      <button id="generateExport">Generate Export</button>
+      <button class="secondary" id="copyExport" style="display:none;">Copy to Clipboard</button>
+      <button class="ghost" id="clearAll">Clear All Fields</button>
+    </div>
+
+    <textarea id="exportOutput" readonly placeholder="Your outline will appear here once you click Generate Export..."></textarea>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <div class="page-footer">
+    <div class="next-up">
+      <strong>Next up:</strong> Summative launch. You'll choose a group to investigate and receive your core source pack.
+    </div>
+    <p>Homelands · MYP4 Individuals &amp; Societies · Mrs. Ø</p>
+  </div>
+
+</div>
+
+<div class="save-indicator" id="saveIndicator">Saved ✓</div>
+
+<div class="top-bar" style="margin-top: 0;"></div>
+
+<script>
+// ===== Simple session-only state (in-memory only; artifact environment has no localStorage) =====
+const state = {};
+
+// Save on input for any element with data-save
+document.querySelectorAll('[data-save]').forEach(el => {
+  el.addEventListener('input', () => {
+    state[el.dataset.save] = el.value;
+    showSaved();
+  });
+});
+
+let saveTimer;
+function showSaved() {
+  const ind = document.getElementById('saveIndicator');
+  ind.classList.add('show');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => ind.classList.remove('show'), 900);
+}
+
+// ===== Pathway tabs (Adapted vs Original article) =====
+document.querySelectorAll('.pathway-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.pathway;
+    document.querySelectorAll('.pathway-tab').forEach(t => {
+      const isActive = t.dataset.pathway === target;
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    document.querySelectorAll('.pathway-panel').forEach(p => {
+      p.classList.toggle('active', p.id === `pathway-${target}`);
+    });
+    state['pathway-chosen'] = target;
+  });
+});
+
+// ===== Lesson 1 diaspora choice selection =====
+document.querySelectorAll('[data-tuesday-choice]').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('[data-tuesday-choice]').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    state['tuesday-choice'] = card.dataset.tuesdayChoice;
+    document.getElementById('tuesday-questions').style.display = 'block';
+    showSaved();
+  });
+});
+
+// ===== Main (Wed/Fri) choice selection =====
+document.querySelectorAll('[data-main-choice]').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('[data-main-choice]').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    state['main-choice'] = card.dataset.mainChoice;
+    document.getElementById('main-group-confirmed').style.display = 'block';
+
+    const nameInput = document.getElementById('main-group-name');
+    if (card.dataset.mainChoice === 'Continue Lesson 1') {
+      nameInput.value = state['tuesday-choice'] ? state['tuesday-choice'] + ' (continuing from Lesson 1)' : 'My Lesson 1 group';
+    } else {
+      nameInput.value = card.dataset.mainChoice;
+    }
+    state['main-group-name'] = nameInput.value;
+    showSaved();
+  });
+});
+
+// ===== Generate export =====
+function val(key) { return (state[key] || '').trim(); }
+
+function formatPair(ev, an) {
+  if (!ev && !an) return '';
+  return `  Evidence: ${ev || '[not filled in]'}\n  Analysis: ${an || '[not filled in]'}\n`;
+}
+
+document.getElementById('generateExport').addEventListener('click', () => {
+  const groupName = val('main-group-name') || val('tuesday-choice') || '[group not selected]';
+  const lines = [];
+
+  lines.push('=====================================================');
+  lines.push('HOMELANDS · WEEK 5 · DIASPORA OUTLINE');
+  lines.push(`Group: ${groupName}`);
+  lines.push('Essay question: How do diasporas create unity (and/or exclusion)?');
+  lines.push('=====================================================\n');
+
+  // Lesson 1 first-pass notes (if present)
+  if (val('tuesday-choice') && (val('t-q1') || val('t-q2') || val('t-q3') || val('t-q4') || val('t-q5'))) {
+    lines.push(`--- LESSON 1 FIRST-PASS NOTES (${val('tuesday-choice')}) ---\n`);
+    if (val('t-q1')) lines.push(`1. Where is the original community?\n   ${val('t-q1')}\n`);
+    if (val('t-q2')) lines.push(`2. Why did people move away?\n   ${val('t-q2')}\n`);
+    if (val('t-q3')) lines.push(`3. Cohesive or similar — and different?\n   ${val('t-q3')}\n`);
+    if (val('t-q4')) lines.push(`4. How does the community interact with host countries?\n   ${val('t-q4')}\n`);
+    if (val('t-q5')) lines.push(`5. Global opinion?\n   ${val('t-q5')}\n`);
+  }
+
+  // Background
+  if (val('bg-questions') || val('bg-notes')) {
+    lines.push('--- BACKGROUND RESEARCH ---\n');
+    if (val('bg-questions')) lines.push(`What I wanted to find out:\n${val('bg-questions')}\n`);
+    if (val('bg-notes')) lines.push(`Background notes:\n${val('bg-notes')}\n`);
+  }
+
+  // Bucket 1: Context
+  lines.push('--- 1. CONTEXT ---\n');
+  const c1 = formatPair(val('c-ev-1'), val('c-an-1'));
+  const c2 = formatPair(val('c-ev-2'), val('c-an-2'));
+  if (c1) { lines.push('Pair 1:'); lines.push(c1); }
+  if (c2) { lines.push('Pair 2:'); lines.push(c2); }
+  if (!c1 && !c2) lines.push('[Context section not filled in]\n');
+
+  // Bucket 2: Diaspora Community
+  lines.push('--- 2. THE DIASPORA COMMUNITY ---\n');
+  const d1 = formatPair(val('d-ev-1'), val('d-an-1'));
+  const d2 = formatPair(val('d-ev-2'), val('d-an-2'));
+  const d3 = formatPair(val('d-ev-3'), val('d-an-3'));
+  if (d1) { lines.push('Pair 1:'); lines.push(d1); }
+  if (d2) { lines.push('Pair 2:'); lines.push(d2); }
+  if (d3) { lines.push('Pair 3:'); lines.push(d3); }
+  if (!d1 && !d2 && !d3) lines.push('[Diaspora community section not filled in]\n');
+
+  // Bucket 3: Host Community
+  lines.push('--- 3. THE HOST COMMUNITY ---\n');
+  const h1 = formatPair(val('h-ev-1'), val('h-an-1'));
+  const h2 = formatPair(val('h-ev-2'), val('h-an-2'));
+  if (h1) { lines.push('Pair 1:'); lines.push(h1); }
+  if (h2) { lines.push('Pair 2:'); lines.push(h2); }
+  if (!h1 && !h2) lines.push('[Host community section not filled in]\n');
+
+  // Bucket 4: Conclusion
+  lines.push('--- 4. CONCLUSION (MY STAND) ---\n');
+  lines.push(val('conclusion') || '[Conclusion not filled in]');
+  lines.push('');
+
+  // Article task (optional include)
+  if (val('article-sentences') || val('article-why')) {
+    lines.push('--- LESSON 1 ARTICLE TASK (reference) ---\n');
+    if (val('article-sentences')) lines.push(`Two sentences chosen:\n${val('article-sentences')}\n`);
+    if (val('article-why')) lines.push(`Why those two:\n${val('article-why')}\n`);
+  }
+
+  lines.push('=====================================================');
+  lines.push('NEXT STEP: Paste into Word, clean up, tighten your');
+  lines.push('analysis sentences, add a title + 1-sentence intro,');
+  lines.push('then upload to ManageBac.');
+  lines.push('=====================================================');
+
+  const output = lines.join('\n');
+  const outputEl = document.getElementById('exportOutput');
+  outputEl.value = output;
+  document.getElementById('copyExport').style.display = 'inline-block';
+  outputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+// ===== Copy to clipboard =====
+document.getElementById('copyExport').addEventListener('click', () => {
+  const outputEl = document.getElementById('exportOutput');
+  outputEl.select();
+  outputEl.setSelectionRange(0, 99999);
+  try {
+    navigator.clipboard.writeText(outputEl.value).then(() => {
+      const btn = document.getElementById('copyExport');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = orig, 1500);
+    });
+  } catch (e) {
+    document.execCommand('copy');
+  }
+});
+
+// ===== Clear all =====
+document.getElementById('clearAll').addEventListener('click', () => {
+  if (!confirm('Clear all your work on this page? This cannot be undone.')) return;
+  document.querySelectorAll('[data-save]').forEach(el => el.value = '');
+  document.querySelectorAll('.choice-card.selected').forEach(c => c.classList.remove('selected'));
+  document.getElementById('tuesday-questions').style.display = 'none';
+  document.getElementById('main-group-confirmed').style.display = 'none';
+  document.getElementById('exportOutput').value = '';
+  document.getElementById('copyExport').style.display = 'none';
+  Object.keys(state).forEach(k => delete state[k]);
+});
+
+// ===== Keyboard accessibility for choice cards =====
+document.querySelectorAll('.choice-card').forEach(card => {
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('role', 'button');
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      card.click();
+    }
+  });
+});
+</script>
+</body>
+</html>
